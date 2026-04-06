@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "server": "node server.js",
+    "test:openai": "node test.js",
     "start": "node server.js",
     "dev:full": "./start.sh",
     "docker:publish": "./publish.sh",

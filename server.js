@@ -50,8 +50,26 @@ app.post('/api/chat', async (req, res) => {
     const reply = completion.choices?.[0]?.message?.content || '';
     res.json({ reply });
   } catch (error) {
-    console.error('OpenAI request failed', error);
-    res.status(500).json({ error: 'Unable to get response from ChatGPT' });
+    const status = error?.status || 500;
+    const message =
+      error?.error?.message ||
+      error?.message ||
+      'Unable to get response from ChatGPT';
+
+    console.error('OpenAI request failed', {
+      status,
+      requestId: error?.request_id,
+      code: error?.code,
+      type: error?.type,
+      message
+    });
+
+    res.status(status).json({
+      error: message,
+      code: error?.code || null,
+      type: error?.type || null,
+      requestId: error?.request_id || null
+    });
   }
 });
 
